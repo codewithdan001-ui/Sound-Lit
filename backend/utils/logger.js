@@ -1,0 +1,21 @@
+/**
+ * Structured Logger using Winston
+ * 
+ * Emits JSON-formatted logs with timestamp, level, message, and context.
+ * Logs to stdout for container/cloud compatibility.
+ */
+
+const winston = require('winston');
+
+const logger = winston.createLogger({
+  level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
+  format: winston.format.combine(
+    winston.format.timestamp(),
+    winston.format.json()
+  ),
+  transports: [
+    new winston.transports.Console()
+  ]
+});
+
+module.exports = logger;

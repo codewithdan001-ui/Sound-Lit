@@ -1,0 +1,23 @@
+/**
+ * MongoDB Connection Configuration
+ * 
+ * Connects to MongoDB using Mongoose.
+ * Logs success or exits process on failure.
+ */
+
+const mongoose = require('mongoose');
+const logger = require('../utils/logger');
+
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    logger.info(`MongoDB connected: ${conn.connection.host}`);
+    console.log(`✅ MongoDB connected: ${conn.connection.host}`);
+  } catch (error) {
+    logger.error(`MongoDB connection error: ${error.message}`);
+    console.error(`❌ MongoDB connection error: ${error.message}`);
+    process.exit(1); // Exit process with failure
+  }
+};
+
+module.exports = connectDB;
